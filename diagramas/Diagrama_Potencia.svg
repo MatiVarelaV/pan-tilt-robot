@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/>
+    </marker>
+    <marker id="sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="ch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#111827">Cadena de Potencia — Base Pan/Tilt</text>
+  <text x="40" y="76" font-size="14" fill="#6B7280">Alimentación autónoma por batería 3S2P con protección, conversión y monitoreo de carga</text>
+
+  <!-- ===== BATERIA ===== -->
+  <rect x="40" y="160" width="210" height="160" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="145" y="186" font-size="13" font-weight="700" fill="#991B1B" text-anchor="middle">Pack 3S2P</text>
+  <line x1="56" y1="198" x2="234" y2="198" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="145" y="219" font-size="11" fill="#B91C1C" text-anchor="middle">6× 18650 Samsung 30Q</text>
+  <text x="145" y="241" font-size="11" fill="#B91C1C" text-anchor="middle">6000 mAh · 66,6 Wh</text>
+  <text x="145" y="266" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">9,0 – 12,6 V</text>
+  <text x="145" y="292" font-size="10" fill="#EF4444" text-anchor="middle">11,1 V nominal</text>
+  <text x="145" y="310" font-size="9.5" fill="#F87171" text-anchor="middle">Descarga máx. 2P: 30 A</text>
+
+  <line x1="252" y1="240" x2="281" y2="240" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+  <text x="266" y="228" font-size="9.5" fill="#92400E" text-anchor="middle">XT60</text>
+
+  <!-- ===== BMS ===== -->
+  <rect x="285" y="185" width="150" height="110" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="360" y="211" font-size="12.5" font-weight="700" fill="#92400E" text-anchor="middle">BMS 3S</text>
+  <line x1="300" y1="223" x2="420" y2="223" stroke="#FDE68A" stroke-width="1.5"/>
+  <text x="360" y="242" font-size="10.5" fill="#B45309" text-anchor="middle">≥ 10 A</text>
+  <text x="360" y="261" font-size="10" fill="#B45309" text-anchor="middle">Protección sobre/sub</text>
+  <text x="360" y="278" font-size="10" fill="#B45309" text-anchor="middle">tensión + balanceo</text>
+
+  <line x1="437" y1="240" x2="466" y2="240" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+
+  <!-- ===== FUSIBLE ===== -->
+  <rect x="470" y="200" width="115" height="80" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="527" y="228" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">Fusible</text>
+  <text x="527" y="252" font-size="14" font-weight="700" fill="#D97706" text-anchor="middle">7,5 A</text>
+  <text x="527" y="270" font-size="9.5" fill="#B45309" text-anchor="middle">inline</text>
+
+  <line x1="587" y1="240" x2="616" y2="240" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+
+  <!-- ===== INTERRUPTOR ===== -->
+  <rect x="620" y="200" width="125" height="80" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="682" y="228" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">Interruptor</text>
+  <text x="682" y="249" font-size="11" fill="#B45309" text-anchor="middle">general</text>
+  <text x="682" y="268" font-size="9.5" fill="#B45309" text-anchor="middle">rocker 12 V</text>
+
+  <line x1="747" y1="240" x2="795" y2="240" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+
+  <!-- ===== BUS 12V ===== -->
+  <text x="800" y="106" font-size="12.5" font-weight="700" fill="#92400E" text-anchor="middle">BUS 12 V</text>
+  <line x1="800" y1="118" x2="800" y2="470" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- rama servos -->
+  <line x1="800" y1="150" x2="832" y2="150" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+  <rect x="836" y="118" width="124" height="64" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="898" y="142" font-size="10.5" font-weight="600" fill="#92400E" text-anchor="middle">2× 1000 µF</text>
+  <text x="898" y="162" font-size="10.5" fill="#B45309" text-anchor="middle">25 V (desacople)</text>
+
+  <line x1="962" y1="150" x2="994" y2="150" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+  <rect x="998" y="104" width="242" height="104" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <text x="1119" y="136" font-size="12" font-weight="700" fill="#115E59" text-anchor="middle">2× STS3215 (Pan + Tilt)</text>
+  <line x1="1014" y1="147" x2="1224" y2="147" stroke="#CCFBF1" stroke-width="1.5"/>
+  <text x="1119" y="164" font-size="10.5" fill="#0F766E" text-anchor="middle">4–14 V · 0,2 A vacío · 2,7 A stall c/u</text>
+  <text x="1119" y="180" font-size="10" fill="#0F766E" text-anchor="middle">Reposo: Tilt 0,57 A + Pan 0,26 A = 0,83 A</text>
+  <text x="1119" y="196" font-size="10" font-weight="600" fill="#0D9488" text-anchor="middle">Peor caso simultáneo: 5,4 A</text>
+
+  <!-- rama ESP32 -->
+  <line x1="800" y1="275" x2="832" y2="275" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+  <rect x="836" y="235" width="156" height="80" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="914" y="260" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="middle">Buck MP1584</text>
+  <text x="914" y="281" font-size="11" fill="#B45309" text-anchor="middle">12 V → 5 V / 3 A</text>
+  <text x="914" y="300" font-size="9.5" fill="#D97706" text-anchor="middle">η ≈ 85 %</text>
+
+  <line x1="994" y1="275" x2="1026" y2="275" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+  <rect x="1030" y="235" width="210" height="80" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="1135" y="260" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">ESP32-WROOM-32</text>
+  <line x1="1046" y1="271" x2="1224" y2="271" stroke="#C7D2FE" stroke-width="1.5"/>
+  <text x="1135" y="289" font-size="10.5" fill="#4338CA" text-anchor="middle">5 V → 3,3 V (LDO interno)</text>
+  <text x="1135" y="306" font-size="10" fill="#6366F1" text-anchor="middle">~120 mA medio · 250 mA pico Wi-Fi</text>
+
+  <!-- rama monitoreo -->
+  <line x1="800" y1="405" x2="832" y2="405" stroke="#B45309" stroke-width="3" marker-end="url(#pw)"/>
+  <rect x="836" y="365" width="156" height="80" rx="10" fill="#F9FAFB" stroke="#6B7280" stroke-width="2"/>
+  <text x="914" y="390" font-size="11.5" font-weight="700" fill="#374151" text-anchor="middle">Divisor resistivo</text>
+  <text x="914" y="411" font-size="11" fill="#4B5563" text-anchor="middle">100 kΩ / 33 kΩ (1 %)</text>
+  <text x="914" y="430" font-size="9.5" fill="#6B7280" text-anchor="middle">12,6 V → 3,13 V</text>
+
+  <path d="M 994 405 L 1135 405 L 1135 321" fill="none" stroke="#6B7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#sg)"/>
+  <text x="1128" y="340" font-size="10" fill="#6B7280" text-anchor="end">GPIO ADC</text>
+  <text x="914" y="462" font-size="10" fill="#6B7280" text-anchor="middle">Monitoreo de batería en la Web UI</text>
+
+  <!-- ===== CARGA ===== -->
+  <rect x="40" y="430" width="210" height="80" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="145" y="456" font-size="11.5" font-weight="700" fill="#065F46" text-anchor="middle">Cargador CC/CV</text>
+  <text x="145" y="478" font-size="11" fill="#047857" text-anchor="middle">12,6 V / 2 A</text>
+  <text x="145" y="497" font-size="9.5" fill="#059669" text-anchor="middle">carga ≈ 3,4 h</text>
+
+  <line x1="252" y1="470" x2="281" y2="470" stroke="#059669" stroke-width="3" marker-end="url(#ch)"/>
+
+  <rect x="285" y="430" width="150" height="80" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="360" y="456" font-size="11.5" font-weight="700" fill="#065F46" text-anchor="middle">Conector GX12</text>
+  <text x="360" y="477" font-size="10.5" fill="#047857" text-anchor="middle">2 pines, en chasis</text>
+  <text x="360" y="496" font-size="9.5" fill="#059669" text-anchor="middle">carga sin abrir</text>
+
+  <path d="M 360 428 L 360 380 L 360 299" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#ch)"/>
+  <text x="372" y="360" font-size="10" fill="#047857">El BMS balancea y corta</text>
+
+  <!-- ===== VERIFICACIONES ===== -->
+  <line x1="40" y1="556" x2="1240" y2="556" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="40" y="582" font-size="12.5" font-weight="700" fill="#111827">Verificaciones de dimensionamiento</text>
+
+  <rect x="40" y="596" width="386" height="76" rx="9" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="58" y="620" font-size="11" font-weight="700" fill="#166534">Corriente</text>
+  <text x="58" y="641" font-size="10.5" fill="#15803D">Peor caso 5,46 A &lt; fusible 7,5 A &lt; BMS 10 A</text>
+  <text x="58" y="659" font-size="10.5" fill="#15803D">Margen del fusible: 1,37×  ✓</text>
+
+  <rect x="447" y="596" width="386" height="76" rx="9" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="465" y="620" font-size="11" font-weight="700" fill="#166534">Compatibilidad de tensión</text>
+  <text x="465" y="641" font-size="10.5" fill="#15803D">Batería 9,0–12,6 V dentro del rango</text>
+  <text x="465" y="659" font-size="10.5" fill="#15803D">del STS3215 (4–14 V)  ✓</text>
+
+  <rect x="854" y="596" width="386" height="76" rx="9" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="872" y="620" font-size="11" font-weight="700" fill="#166534">Autonomía estimada (56,6 Wh útiles)</text>
+  <text x="872" y="641" font-size="10.5" fill="#15803D">Uso típico ≈ 5,0 h · reposo ≈ 5,7 h</text>
+  <text x="872" y="659" font-size="10.5" fill="#15803D">Movimiento continuo ≈ 3,7 h  ✓</text>
+
+  <text x="1240" y="697" font-size="10" fill="#9CA3AF" text-anchor="end">Proyecto Electrónico 547551 · M. Varela V. · Hitos A–B</text>
+</svg>

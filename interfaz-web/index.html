@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cámaras robotizadas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="panel">
+
+    <!-- Cámaras (una por base) -->
+    <nav class="bases" aria-label="Cámaras">
+      <div class="bases-lista" id="basesLista" role="tablist"></div>
+      <button class="icono" id="btnAgregarBase" type="button" title="Agregar otra cámara" aria-label="Agregar otra cámara">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+      </button>
+    </nav>
+
+    <section class="estado" aria-live="polite">
+      <span class="tally" id="tally"></span>
+      <span class="estado-texto" id="estadoTexto">Sin conexión</span>
+      <span class="bateria" id="bateria" hidden>
+        <svg viewBox="0 0 26 12" aria-hidden="true">
+          <rect class="bat-cuerpo" x="0.5" y="0.5" width="22" height="11" rx="2"/>
+          <rect class="bat-polo" x="23.5" y="3.5" width="2" height="5" rx="1"/>
+          <rect class="bat-nivel" id="batNivel" x="2.5" y="2.5" width="18" height="7" rx="1"/>
+        </svg>
+        <span id="batTexto"></span>
+      </span>
+      <button class="enlace" id="btnConectar" type="button" hidden>Conectar</button>
+      <button class="enlace" id="btnEditarBase" type="button">Ajustes</button>
+    </section>
+
+    <!-- Cruceta: la única forma de mover la cámara. Mantener apretado = se mueve. -->
+    <section class="mando">
+      <div class="cruceta" id="cruceta" role="group"
+           aria-label="Mover la cámara. Mantén apretada una flecha; al soltarla, se detiene. Con el foco aquí también sirven las flechas del teclado.">
+        <button type="button" class="flecha arriba" data-dir="arriba" aria-label="Subir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+        <button type="button" class="flecha izquierda" data-dir="izquierda" aria-label="Izquierda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="centro" id="btnCentro" title="Volver a la posición de inicio">Centro</button>
+        <button type="button" class="flecha derecha" data-dir="derecha" aria-label="Derecha">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="flecha abajo" data-dir="abajo" aria-label="Bajar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <p class="mando-ayuda">Mantén apretada una flecha para mover la cámara. Al soltarla, se detiene.</p>
+      <p class="lectura" id="lectura">Pan 0,0° y tilt 0,0°</p>
+    </section>
+
+    <section class="bloque">
+      <h2 id="tituloVel">Velocidad</h2>
+      <div class="segmentos" role="radiogroup" aria-labelledby="tituloVel">
+        <label><input type="radio" name="vel" value="lenta"><span>Lenta</span></label>
+        <label><input type="radio" name="vel" value="normal" checked><span>Normal</span></label>
+        <label><input type="radio" name="vel" value="rapida"><span>Rápida</span></label>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque-cab">
+        <h2>Posiciones guardadas</h2>
+        <button type="button" class="enlace" id="btnEditarPresets" aria-pressed="false">Editar</button>
+      </div>
+      <div class="presets" id="presets"></div>
+      <button type="button" class="boton ancho" id="btnGuardarPreset">Guardar esta posición</button>
+    </section>
+
+    <section class="bloque">
+      <h2>Imagen del teléfono</h2>
+      <p class="ayuda" id="camaraEstado">Conecta la cámara del teléfono para verla en OBS.</p>
+      <button type="button" class="boton ancho" id="btnCamara">Conectar cámara del teléfono</button>
+    </section>
+
+    <details class="registro">
+      <summary>Diagnóstico</summary>
+      <p class="ayuda" id="latencia"></p>
+      <ol id="registro"></ol>
+    </details>
+  </main>
+
+  <!-- Ajustes de una cámara -->
+  <dialog id="dlgBase">
+    <form method="dialog" id="formBase">
+      <h2 id="dlgTitulo">Ajustes</h2>
+      <label class="fila">Nombre<input name="nombre" required maxlength="24" placeholder="Ej.: Cámara púlpito"></label>
+      <label class="fila">Conexión
+        <select name="tipo">
+          <option value="ws">Wi-Fi</option>
+          <option value="sim">Simulación (sin base)</option>
+          <option value="serial">Cable USB (solo Chrome o Edge)</option>
+        </select>
+      </label>
+      <div class="solo-ws">
+        <label class="fila">Dirección de la base<input name="host" placeholder="pantilt-1.local o 192.168.1.50" autocomplete="off" spellcheck="false"></label>
+        <label class="fila">Puerto<input name="puerto" type="number" min="1" max="65535"></label>
+      </div>
+      <p class="ayuda solo-serial" id="avisoSerial"></p>
+      <details class="avanzado">
+        <summary>Avanzado</summary>
+        <fieldset class="limites">
+          <legend>Límites de recorrido (grados)</legend>
+          <label>Pan mín.<input name="panMin" type="number" step="1"></label>
+          <label>Pan máx.<input name="panMax" type="number" step="1"></label>
+          <label>Tilt mín.<input name="tiltMin" type="number" step="1"></label>
+          <label>Tilt máx.<input name="tiltMax" type="number" step="1"></label>
+        </fieldset>
+        <fieldset class="limites">
+          <legend>Sentido de giro</legend>
+          <label class="check"><input name="invPan" type="checkbox"> Invertir pan</label>
+          <label class="check"><input name="invTilt" type="checkbox"> Invertir tilt</label>
+        </fieldset>
+      </details>
+      <div class="dlg-acciones">
+        <button type="button" class="enlace peligro" id="btnEliminarBase">Quitar cámara</button>
+        <span class="espacio"></span>
+        <button value="cancel" formnovalidate class="boton">Cancelar</button>
+        <button value="ok" class="boton primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Nombre de una posición -->
+  <dialog id="dlgPreset">
+    <form method="dialog" id="formPreset">
+      <h2>Guardar esta posición</h2>
+      <label class="fila">Nombre<input name="nombre" required maxlength="20" placeholder="Ej.: Púlpito, Coro, Altar"></label>
+      <div class="dlg-acciones">
+        <span class="espacio"></span>
+        <button value="cancel" formnovalidate class="boton">Cancelar</button>
+        <button value="ok" class="boton primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Conectar la cámara del teléfono -->
+  <dialog id="dlgCamara" class="dlg-camara">
+    <form method="dialog">
+      <h2>Conectar la cámara del teléfono</h2>
+      <ol class="pasos">
+        <li>
+          <p>En el teléfono que va en la base, abre la cámara y escanea este código.</p>
+          <div class="qr" id="qr"></div>
+          <p class="ayuda enlace-texto" id="enlaceTelefono"></p>
+        </li>
+        <li>
+          <p>En el teléfono, toca <strong>Start</strong>, permite el uso de la cámara y elige la cámara trasera. Deja el teléfono con la pantalla encendida.</p>
+        </li>
+        <li>
+          <p>Lleva la imagen a OBS.</p>
+          <button type="button" class="boton primario ancho" id="btnAgregarObs">Agregar a OBS</button>
+          <label class="fila clave-obs" id="filaClaveObs" hidden>Contraseña del servidor WebSocket de OBS
+            <input type="password" id="claveObs" autocomplete="off">
+          </label>
+          <p class="ayuda" id="obsEstado"></p>
+          <button type="button" class="enlace" id="btnCopiarObs">Copiar el enlace para agregarlo a mano</button>
+        </li>
+      </ol>
+      <div class="dlg-acciones">
+        <button type="button" class="enlace" id="btnNuevoEnlace">Crear un enlace nuevo</button>
+        <span class="espacio"></span>
+        <button value="cerrar" class="boton">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" hidden></div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
